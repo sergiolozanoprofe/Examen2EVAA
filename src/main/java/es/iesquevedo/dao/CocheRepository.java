@@ -18,8 +18,8 @@ public class CocheRepository {
     private final Type listType = new TypeToken<List<Coche>>(){}.getType();
     private List<Coche> coches = new ArrayList<>();
 
-    public CocheRepository() {
-        this.file = Path.of("data", "coches.json");
+    public CocheRepository(Path file) {
+        this.file = file;
         load();
     }
 

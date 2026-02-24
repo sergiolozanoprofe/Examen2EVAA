@@ -18,8 +18,8 @@ public class UsuarioRepository {
     private final Type listType = new TypeToken<List<Usuario>>(){}.getType();
     private List<Usuario> usuarios = new ArrayList<>();
 
-    public UsuarioRepository() {
-        this.file = Path.of("data", "usuarios.json");
+    public UsuarioRepository(Path file) {
+        this.file = file;
         load();
     }
 

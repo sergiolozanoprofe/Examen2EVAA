@@ -1,12 +1,35 @@
 package es.iesquevedo.ui;
 
+import es.iesquevedo.dao.AlquilerRepository;
+import es.iesquevedo.dao.CocheRepository;
+import es.iesquevedo.dao.UsuarioRepository;
+import es.iesquevedo.service.AlquilerService;
+import es.iesquevedo.service.CocheService;
+import es.iesquevedo.service.UsuarioService;
+
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class Main {
     private static final Scanner sc = new Scanner(System.in);
-    private static final ConsoleController controller = new ConsoleController(sc);
 
     public static void main(String[] args) {
+
+        Path cochePath = Path.of("data", "coches.json");
+        Path usuarioPath = Path.of("data", "usuarios.json");
+        Path alquilerPath = Path.of("data", "alquileres.json");
+
+        CocheRepository cocheRepo = new CocheRepository(cochePath);
+        UsuarioRepository usuarioRepo = new UsuarioRepository(usuarioPath);
+        AlquilerRepository alquilerRepo = new AlquilerRepository(alquilerPath);
+
+        CocheService cocheService = new CocheService();
+        UsuarioService usuarioService = new UsuarioService();
+        AlquilerService alquilerService = new AlquilerService();
+
+        ConsoleController controller =
+                new ConsoleController(sc, cocheService, usuarioService, alquilerService);
+
         boolean running = true;
         while (running) {
             System.out.println("--- Agencia Alquiler Coches ---");
