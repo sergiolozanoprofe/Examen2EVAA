@@ -23,9 +23,9 @@ public class Main {
         UsuarioRepository usuarioRepo = new UsuarioRepository(usuarioPath);
         AlquilerRepository alquilerRepo = new AlquilerRepository(alquilerPath);
 
-        CocheService cocheService = new CocheService();
-        UsuarioService usuarioService = new UsuarioService();
-        AlquilerService alquilerService = new AlquilerService();
+        CocheService cocheService = new CocheService(cocheRepo);
+        UsuarioService usuarioService = new UsuarioService(usuarioRepo);
+        AlquilerService alquilerService = new AlquilerService(alquilerRepo, cocheRepo, usuarioRepo);
 
         ConsoleController controller =
                 new ConsoleController(sc, cocheService, usuarioService, alquilerService);

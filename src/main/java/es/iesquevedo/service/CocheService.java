@@ -9,10 +9,9 @@ import java.util.Optional;
 public class CocheService {
     private final CocheRepository repo;
 
-    public CocheService() {
-        this.repo = new CocheRepository();
+    public CocheService(CocheRepository repo) {
+        this.repo = repo;
     }
-
     public boolean altaCoche(Coche coche) {
         if (coche.getId() == null || coche.getId().isBlank()) return false;
         if (coche.getMatricula() == null || coche.getMatricula().isBlank()) return false;
