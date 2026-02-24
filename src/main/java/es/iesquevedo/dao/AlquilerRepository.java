@@ -18,8 +18,8 @@ public class AlquilerRepository {
     private final Type listType = new TypeToken<List<Alquiler>>(){}.getType();
     private List<Alquiler> alquileres = new ArrayList<>();
 
-    public AlquilerRepository() {
-        this.file  = Path.of("data", "alquileres.json");
+    public AlquilerRepository(Path file) {
+        this.file  = file;
         load();
     }
 

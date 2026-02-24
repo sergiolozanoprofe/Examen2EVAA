@@ -18,11 +18,11 @@ public class ConsoleController {
     private final UsuarioService usuarioService;
     private final AlquilerService alquilerService;
 
-    public ConsoleController(Scanner sc) {
+    public ConsoleController(Scanner sc, CocheService cocheService, UsuarioService usuarioService, AlquilerService alquilerService) {
         this.sc = sc;
-        this.cocheService = new CocheService();
-        this.usuarioService = new UsuarioService();
-        this.alquilerService = new AlquilerService();
+        this.cocheService = cocheService;
+        this.usuarioService =  usuarioService;
+        this.alquilerService = alquilerService;
     }
 
     // Menús delegados desde Main
