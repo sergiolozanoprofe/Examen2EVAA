@@ -6,16 +6,20 @@ import es.iesquevedo.modelo.Usuario;
 import es.iesquevedo.dao.AlquilerRepository;
 import es.iesquevedo.dao.CocheRepository;
 import es.iesquevedo.dao.UsuarioRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
 public class AlquilerService {
     private final AlquilerRepository alquilerRepo;
     private final CocheRepository cocheRepo;
     private final UsuarioRepository usuarioRepo;
 
-    public AlquilerService(AlquilerRepository alquilerRepo,CocheRepository cocheRepo,UsuarioRepository usuarioRepo) {
+    @Inject
+    public AlquilerService(AlquilerRepository alquilerRepo, CocheRepository cocheRepo, UsuarioRepository usuarioRepo) {
         this.alquilerRepo = alquilerRepo;
         this.cocheRepo = cocheRepo;
         this.usuarioRepo = usuarioRepo;
@@ -41,7 +45,10 @@ public class AlquilerService {
         // marcar coche disponible
         alquilerRepo.deleteById(id);
         Optional<Coche> c = cocheRepo.findById(a.get().getCocheId());
-        c.ifPresent(co -> { co.setDisponible(true); cocheRepo.update(co); });
+        c.ifPresent(co -> {
+            co.setDisponible(true);
+            cocheRepo.update(co);
+        });
         return true;
     }
 
