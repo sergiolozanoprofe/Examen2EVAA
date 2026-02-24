@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class CocheRepository {
+public class CocheRepository implements Coche {
     private final Path file;
     private final Type listType = new TypeToken<List<Coche>>(){}.getType();
     private List<Coche> coches = new ArrayList<>();

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class UsuarioRepository {
+public class UsuarioRepository implements Usuario{
     private final Path file;
     private final Type listType = new TypeToken<List<Usuario>>(){}.getType();
     private List<Usuario> usuarios = new ArrayList<>();
@@ -22,6 +22,7 @@ public class UsuarioRepository {
         this.file = Path.of("data", "usuarios.json");
         load();
     }
+
 
     private void load() {
         try {

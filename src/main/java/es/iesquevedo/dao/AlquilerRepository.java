@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class AlquilerRepository {
+public class AlquilerRepository implements es.iesquevedo.dao.Alquiler {
     private final Path file;
     private final Type listType = new TypeToken<List<Alquiler>>(){}.getType();
     private List<Alquiler> alquileres = new ArrayList<>();
@@ -22,6 +22,7 @@ public class AlquilerRepository {
         this.file  = Path.of("data", "alquileres.json");
         load();
     }
+
 
     private void load() {
         try {
@@ -51,6 +52,12 @@ public class AlquilerRepository {
         return true;
     }
 
+
+    @Override
+    public boolean create(es.iesquevedo.dao.Alquiler alquiler) {
+        return false;
+    }
+
     public boolean deleteById(String id) {
         load();
         boolean removed = alquileres.removeIf(a -> a.getId().equals(id));
@@ -63,7 +70,7 @@ public class AlquilerRepository {
         return alquileres.stream().collect(Collectors.toList());
     }
 
-    public Optional<Alquiler> findById(String id) {
+    public Optional<es.iesquevedo.dao.Alquiler> findById(String id) {
         load();
         return alquileres.stream().filter(a -> a.getId().equals(id)).findFirst();
     }
