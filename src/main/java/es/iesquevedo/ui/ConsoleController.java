@@ -1,11 +1,16 @@
 package es.iesquevedo.ui;
 
+import es.iesquevedo.dao.AlquilerRepository;
+import es.iesquevedo.dao.CocheRepository;
+import es.iesquevedo.dao.UsuarioRepository;
 import es.iesquevedo.modelo.Alquiler;
 import es.iesquevedo.modelo.Coche;
 import es.iesquevedo.modelo.Usuario;
 import es.iesquevedo.service.AlquilerService;
 import es.iesquevedo.service.CocheService;
 import es.iesquevedo.service.UsuarioService;
+import org.jboss.weld.environment.se.Weld;
+import org.jboss.weld.environment.se.WeldContainer;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,10 +24,15 @@ public class ConsoleController {
     private final AlquilerService alquilerService;
 
     public ConsoleController(Scanner sc) {
+        AlquilerRepository alquilerRepo = new AlquilerRepository();
+        CocheRepository cocheRepo = new CocheRepository();
+        UsuarioRepository usuarioRepo  = new UsuarioRepository();
         this.sc = sc;
-        this.cocheService = new CocheService();
-        this.usuarioService = new UsuarioService();
-        this.alquilerService = new AlquilerService();
+        this.cocheService = new CocheService(cocheRepo);
+        this.usuarioService = new UsuarioService(usuarioRepo);
+        this.alquilerService = new AlquilerService(alquilerRepo,cocheRepo,usuarioRepo);
+
+
     }
 
     // Menús delegados desde Main
