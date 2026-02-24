@@ -15,10 +15,10 @@ public class AlquilerService {
     private final CocheRepository cocheRepo;
     private final UsuarioRepository usuarioRepo;
 
-    public AlquilerService() {
-        this.alquilerRepo = new AlquilerRepository();
-        this.cocheRepo = new CocheRepository();
-        this.usuarioRepo = new UsuarioRepository();
+    public AlquilerService(AlquilerRepository alquilerRepo,CocheRepository cocheRepo,UsuarioRepository usuarioRepo) {
+        this.alquilerRepo = alquilerRepo;
+        this.cocheRepo = cocheRepo;
+        this.usuarioRepo = usuarioRepo;
     }
 
     public boolean crearAlquiler(Alquiler a) {

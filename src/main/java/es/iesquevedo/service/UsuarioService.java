@@ -9,8 +9,8 @@ import java.util.Optional;
 public class UsuarioService {
     private final UsuarioRepository repo;
 
-    public UsuarioService() {
-        this.repo = new UsuarioRepository();
+    public UsuarioService(UsuarioRepository usuarioRepo) {
+        this.repo = usuarioRepo;
     }
 
     public boolean altaUsuario(Usuario u) {
